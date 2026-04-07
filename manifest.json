@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "AnimeKai Hider",
+  "version": "1.0",
+  "description": "Hide chosen titles from the Latest Updates section on animekai.to.",
+  "content_scripts": [
+    {
+      "matches": ["*://animekai.to/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "animekai-hider@bandit"
+    }
+  }
+}
