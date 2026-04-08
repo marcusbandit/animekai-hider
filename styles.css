@@ -1,17 +1,19 @@
-/* Hide button on each item */
+/* Hide button — top-left corner of the card, on top of everything (including
+   the .ctrl info icon). Invisible until you hover the corner itself, so the
+   rest of the card behaves normally. */
 #latest-updates .aitem .inner { position: relative; }
 
 #latest-updates .akh-hide-btn {
   position: absolute;
   top: 4px;
   left: 4px;
-  z-index: 10;
+  z-index: 9999;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.75);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: transparent;
+  border: 1px solid transparent;
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
@@ -19,11 +21,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transition: opacity 0.15s;
+  pointer-events: auto;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-#latest-updates .aitem:hover .akh-hide-btn { opacity: 1; }
-#latest-updates .akh-hide-btn:hover { background: #c0392b; }
+#latest-updates .akh-hide-btn:hover {
+  background: rgba(192, 57, 43, 0.95);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
 
 /* Hidden state */
 #latest-updates .aitem.akh-hidden { display: none !important; }

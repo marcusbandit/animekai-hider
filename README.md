@@ -9,6 +9,11 @@ A small Firefox extension that lets you hide chosen titles from the **Latest Upd
 - Floating toggle pill in the bottom-right corner to turn hiding on/off without losing your list.
 - Manager panel listing every hidden title, each with an *unhide* button.
 - Hidden list is stored via `browser.storage.local` and syncs across open tabs.
+- **Auto-fill**: when items are hidden, the section automatically pulls replacements from the next page so you always see a full row of titles.
+
+## How auto-fill works
+
+The extension injects a tiny page-context wrapper around `fetch` and `XMLHttpRequest` so it can see the exact AJAX URL the site uses for pagination (the URL format isn't documented and the bundled JS is obfuscated, so we capture it at runtime). After every render — initial load, tab switch, or next/prev navigation — it counts visible items and, if any are hidden, fetches the next page using the captured URL with an incremented page number, parses the returned HTML, and appends non-hidden items until the row is full.
 
 ## Install (temporary, for development)
 
