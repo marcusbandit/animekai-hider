@@ -207,10 +207,12 @@ function decorateItem(item) {
     updateToggleUi();
     scheduleFill();
   });
-  // Append to .inner (a div) — never inside the .poster anchor, otherwise
-  // anchor navigation / delegated handlers can swallow the click.
-  const inner = item.querySelector(".inner") || item;
-  inner.appendChild(btn);
+  // Append directly to .aitem (the card root) — NOT inside .poster (anchor
+  // navigation / delegated handlers swallow the click) and NOT inside .inner
+  // (touching .inner's positioning context breaks the site's own .ctrl info
+  // icon). .aitem is already a positioning context for the site's children,
+  // so an absolutely-positioned button drops in cleanly.
+  item.appendChild(btn);
 }
 
 function itemKey(item) {

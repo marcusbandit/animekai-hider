@@ -1,7 +1,10 @@
 /* Hide button — top-left corner of the card, on top of everything (including
    the .ctrl info icon). Invisible until you hover the corner itself, so the
-   rest of the card behaves normally. */
-#latest-updates .aitem .inner { position: relative; }
+   rest of the card behaves normally. We deliberately do NOT touch the
+   positioning of .inner — the site's own .ctrl info icon is positioned
+   relative to .aitem, and adding `position: relative` to .inner reparents
+   that positioning context and makes .ctrl land in a dead zone. */
+#latest-updates .aitem { position: relative; }
 
 #latest-updates .akh-hide-btn {
   position: absolute;
